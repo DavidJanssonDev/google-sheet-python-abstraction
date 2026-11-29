@@ -15,7 +15,7 @@ def main() -> None:
     print("1. credentials OK")
 
     with SheetsResourceHolder(manager.credentials) as holder:
-         meta = cast(dict[str, Any], holder.spreadsheets_get(SPREADSHEET_ID))
+        meta = cast(dict[str, Any], holder.spreadsheets_get(SPREADSHEET_ID))
         title = meta["properties"]["title"]
         first = meta["sheets"][0]["properties"]["title"]
         print(f"2. read spreadsheet: {title!r}, first worksheet: {first!r}")
