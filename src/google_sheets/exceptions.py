@@ -20,3 +20,7 @@ class InvalidRangeError(SheetsError, ValueError):
 
 class QuotaExceededError(SheetsError):
     """The API rate limit was hit and retries were exhausted."""
+
+
+class UnexpectedResponseError(SheetsError):
+    """Google's response did not have the shape this library expects."""

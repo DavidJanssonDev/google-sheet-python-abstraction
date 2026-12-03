@@ -6,21 +6,31 @@ from google_sheets.exceptions import (
     QuotaExceededError,
     SheetsError,
     SpreadsheetNotFoundError,
+    UnexpectedResponseError,
     WorksheetNotFoundError,
 )
+from google_sheets.factories import ModelFactories
+from google_sheets.models import Color, GridProperties, SheetType, SpreadsheetInfo, WorksheetInfo
 
 __version__ = "0.1.0"
 
 __all__ = [
     "DEFAULT_SCOPES",
     "AuthenticationError",
+    "Color",
     "CredentialsManager",
+    "GridProperties",
     "InvalidRangeError",
+    "ModelFactories",
     "QuotaExceededError",
     "Scope",
+    "SheetType",
     "SheetsError",
     "SheetsResourceHolder",
+    "SpreadsheetInfo",
     "SpreadsheetNotFoundError",
+    "UnexpectedResponseError",
+    "WorksheetInfo",
     "WorksheetNotFoundError",
     "__version__",
     "build_sheets_service",

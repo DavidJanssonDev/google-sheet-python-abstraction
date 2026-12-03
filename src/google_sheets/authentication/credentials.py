@@ -1,5 +1,9 @@
 """Hold Google credentials and keep them valid. Nothing else."""
 
+# ========================================================================
+#                           IMPORTS
+# ========================================================================
+
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Self
@@ -13,7 +17,15 @@ from google_sheets.authentication.oauth import load_oauth_credentials
 from google_sheets.authentication.scopes import DEFAULT_SCOPES, Scope
 from google_sheets.exceptions import AuthenticationError
 
+# ========================================================================
+#                            TYPES
+# ========================================================================
+
 type AnyCredentials = OAuthCredentials | ServiceAccountCredentials
+
+# ========================================================================
+#                           CLASSES
+# ========================================================================
 
 
 class CredentialsManager:
@@ -28,7 +40,9 @@ class CredentialsManager:
         self._credentials = credentials
         self._scopes: tuple[str, ...] = tuple(str(s) for s in scopes)
 
-    # ---- constructors -------------------------------------------------
+    # ========================================================================
+    #                             CONSTRUCTORS
+    # ========================================================================
 
     @classmethod
     def from_service_account(cls, key_path: str | Path, scopes: Sequence[Scope | str] = DEFAULT_SCOPES) -> Self:
@@ -51,7 +65,10 @@ class CredentialsManager:
         creds = load_oauth_credentials(client_secret_path, token_path, [str(s) for s in scopes])
         return cls(creds, scopes)
 
-    # ---- access -------------------------------------------------------
+    
+    # ========================================================================
+    #                                ACCESS
+    # ========================================================================
 
     @property
     def credentials(self) -> AnyCredentials:

@@ -1,5 +1,10 @@
 """OAuth user login: token cache, refresh and the browser flow."""
 
+
+# ========================================================================
+#                           IMPORTS
+# ========================================================================
+
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -9,6 +14,10 @@ from google.oauth2.credentials import Credentials as OAuthCredentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 
 from google_sheets.exceptions import AuthenticationError
+
+# ========================================================================
+#                   OAUTH + LOADERS + CACHED 
+# ========================================================================
 
 
 def load_oauth_credentials(client_secret_path: str | Path, token_path: str | Path, scopes: Sequence[str]) -> OAuthCredentials:
